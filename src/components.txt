@@ -1,0 +1,71 @@
+console.log("Sidebar loaded");
+
+import React, { useState } from "react";
+
+function Sidebar({ isOpen, toggle }) {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+
+  const sendMessage = () => {
+    if (!input) return;
+
+    setMessages([
+      ...messages,
+      { role: "user", text: input },
+      { role: "ai", text: "Test reply working ✅" }
+    ]);
+
+    setInput("");
+  };
+
+  return (
+    <div style={{
+      position: "fixed",
+      top: 0,
+      right: isOpen ? 0 : "-320px",
+      width: "320px",
+      height: "100%",
+      background: "#111",
+      color: "#fff",
+      transition: "0.3s",
+      padding: "15px",
+      display: "flex",
+      flexDirection: "column"
+    }}>
+
+      <h2>AI Tutor</h2>
+      <button onClick={toggle}>Close ❌</button>
+
+      <div style={{ flex: 1, overflowY: "auto", marginTop: "10px" }}>
+        {messages.map((msg, i) => (
+          <div key={i} style={{
+            textAlign: msg.role === "user" ? "right" : "left",
+            margin: "5px"
+          }}>
+            <span style={{
+              background: msg.role === "user" ? "#3b82f6" : "#374151",
+              padding: "8px",
+              borderRadius: "10px"
+            }}>
+              {msg.text}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: "flex" }}>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask something..."
+          style={{ flex: 1, padding: "8px" }}
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+        />
+        <button onClick={sendMessage}>Send</button>
+      </div>
+
+    </div>
+  );
+}
+
+export default Sidebar;
